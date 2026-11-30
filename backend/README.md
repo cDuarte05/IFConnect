@@ -30,7 +30,7 @@ O assistente responde dúvidas em português do Brasil sobre conteúdos **públi
 
 - **Especificação e decisões:** [`docs/agente/spec-rag.md`](../docs/agente/spec-rag.md), [`ADR-0001`](../docs/agente/adr-0001-rag-vetores-em-tabela.md) e [`ADR-0002`](../docs/agente/adr-0002-provedores-e-configuracao.md).
 - **Indexação em lote (`agente_chunks`):** `npm run agente:reindex` (flags opcionais: `--dry-run`, `--force`, `--delay-ms=N`).
-- **Avaliação offline de recuperação:** `npm run agente:eval` (resultados com provedor real em [`docs/agente/avaliacao.md`](../docs/agente/avaliacao.md)).
+- **Avaliação offline de recuperação:** `npm run agente:eval -- --provider=mock` verifica o fluxo com embeddings simulados. Com a chave de embeddings configurada, use `npm run agente:eval -- --provider=gemini` para avaliar a recuperação com embeddings reais. Os resultados ainda não estão publicados. O modelo para registrá-los está em [`docs/agente/avaliacao.md`](../docs/agente/avaliacao.md).
 - **Smoke test HTTP:** `npm run agente:smoke` (contra `BASE_URL`, padrão `http://localhost:4000`).
 - **Teste de mutação (Stryker):** `npm run agente:mutacao` — `93,49%` em [`docs/agente/mutacao.md`](../docs/agente/mutacao.md).
 - **Degradação:** `AGENTE_RAG_ENABLED=false` restaura o fluxo legado; `AGENTE_IA_API_KEY` vazia ativa modo `busca`; `AGENTE_IA_ENABLED=false` desliga o assistente (`503`).

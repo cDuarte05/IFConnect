@@ -61,6 +61,8 @@ As 6 variáveis essenciais estão abaixo; a lista completa fica em [`docs/config
 
 O assistente responde dúvidas em português do Brasil sobre o uso do portal e sobre conteúdos **estritamente públicos** (artigos `publicado` e projetos `ativa` ou `financiada`), usando busca híbrida (lexical + vetorial via tabela `agente_chunks`), guia dinâmico de navegação, contexto opcional da página aberta e escape de `<` e `>` no prompt.
 
+O `.env.example` deixa o RAG desligado. Para testar a busca híbrida localmente, defina `AGENTE_RAG_ENABLED=true` em `backend/.env`, configure a chave `AGENTE_RAG_EMBEDDING_API_KEY` para o Gemini e rode `npm run agente:reindex` na pasta `backend`. Defina também `AGENTE_RAG_MIN_SCORE` com um limiar de similaridade calibrado com embeddings reais. Sem esse limiar, trechos encontrados apenas pela busca vetorial ficam fora dos resultados.
+
 ```mermaid
 flowchart LR
   subgraph Ingestão
@@ -104,7 +106,7 @@ npm test
 
 - **Última execução (`npm test`, em 19/11/2026):** 31 suítes aprovadas, 351 testes aprovados.
 - **Testes de mutação (Stryker, `npm run agente:mutacao`):** `93,49%` no total — detalhes em [`docs/agente/mutacao.md`](docs/agente/mutacao.md).
-- **Avaliação do RAG (`npm run agente:eval`):** resultados com provedor real em [`docs/agente/avaliacao.md`](docs/agente/avaliacao.md).
+- **Avaliação da recuperação:** `npm run agente:eval -- --provider=mock` foi executado com embeddings simulados. Os resultados com embeddings reais ainda não estão publicados. [`docs/agente/avaliacao.md`](docs/agente/avaliacao.md) é o modelo para registrar essa avaliação.
 - **Outros scripts (`backend/package.json`):** `npm run agente:reindex`, `npm run agente:smoke`, `npm run db:init`, `npm run db:check`.
 
 ## Implantação
