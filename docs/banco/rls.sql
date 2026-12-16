@@ -18,6 +18,7 @@ declare
     'articles',
     'campaigns',
     'donations',
+    'payments',
     'comments',
     'agente_chunks'
   ];

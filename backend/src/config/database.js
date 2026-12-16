@@ -15,7 +15,7 @@ const fs = require('fs');
 const { Sequelize } = require('sequelize');
 require('dotenv').config();
 
-let avisoSslEmitido = false;
+
 
 /**
  * Extrai o host de uma URL ou string de conexão, garantindo que
@@ -50,6 +50,7 @@ function ehHostRemoto(hostMascarado) {
  */
 function obterConfigSsl(env = process.env) {
   if (env.DB_SSL === 'false') {
+    if (env.NODE_ENV === 'production') throw new Error('TLS é obrigatório para PostgreSQL em produção.');
     return false;
   }
 
@@ -65,14 +66,7 @@ function obterConfigSsl(env = process.env) {
     }
   }
 
-  if (!avisoSslEmitido && env.NODE_ENV !== 'test') {
-    console.warn(
-      '[banco] Aviso: Conexão PostgreSQL com SSL ativo sem validação de CA (rejectUnauthorized: false). Defina DB_SSL_CA_PATH para verificar a autoridade certificadora.'
-    );
-    avisoSslEmitido = true;
-  }
-
-  return { require: true, rejectUnauthorized: false };
+  return { require: true, rejectUnauthorized: true };
 }
 
 /**

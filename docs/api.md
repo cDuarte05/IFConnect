@@ -55,7 +55,9 @@ Todas as rotas respondem sob o prefixo `/api` e retornam erros no formato `{ err
 | `GET` | `/api/campanhas/:id/comentarios` | Lista comentários do projeto | Pública |
 | `GET` | `/api/campanhas/:id/comentarios/stream` | Stream SSE de comentários do projeto | Pública |
 | `POST` | `/api/campanhas/:id/comentarios` | Publica comentário no projeto | JWT |
-| `POST` | `/api/doacoes/:campaignId` | Registra apoio em projeto `ativa` (muda para `financiada` ao atingir a meta) | JWT |
+| `POST` | `/api/doacoes/:campaignId` | Registra apoio simbólico ou inicia checkout em BRL com `requestId` (UUID) e devolve `checkoutUrl` e `id` | JWT |
+| `GET` | `/api/doacoes/status/:id` | Estado do pedido e valor creditado em centavos | JWT do apoiador |
+| `POST` | `/api/doacoes/webhook/:provider` | Confirmação e estorno pelo provedor | Assinatura do provedor |
 
 ## Comentários (`/api/comentarios`)
 

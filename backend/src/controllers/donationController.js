@@ -1,19 +1,21 @@
 const { Donation, Campaign, sequelize } = require('../models');
 const asyncHandler = require('../utils/asyncHandler');
 
-// Registra um apoio/doação e atualiza o total arrecadado da campanha.
-// Em produção, isso seria confirmado por webhook do gateway de pagamento (não no clique do usuário).
+const pagamentos = require('../services/pagamentos');
+const checkout = require('./paymentController');
 exports.apoiar = asyncHandler(async (req, res) => {
-  const { valor, mensagemApoio, anonimo } = req.body;
-  const campanha = await Campaign.findByPk(req.params.campaignId);
-  if (!campanha) return res.status(404).json({ erro: true, mensagem: 'Campanha não encontrada' });
-  if (campanha.status !== 'ativa') {
-    return res.status(400).json({ erro: true, mensagem: 'Este projeto não está aceitando apoios no momento' });
-  }if (!valor || valor <= 0) {
-    return res.status(400).json({ erro: true, mensagem: 'Valor de apoio inválido' });
+  if (req.body.modo && req.body.modo !== pagamentos.active()) {
+    return res.status(409).json({ mensagem: 'A configuração de apoio mudou. Atualize a página.' });
   }
-
-  const resultado = await sequelize.transaction(async (t) => {
+  if (pagamentos.active() !== 'simbolico') return checkout.start(req, res);
+  const { valor, mensagemApoio, anonimo } = req.body;
+  const options = sequelize.getDialect() === 'sqlite' ? { type: 'IMMEDIATE' } : {};
+  const resultado = await sequelize.transaction(options, async (t) => {
+    const campanha = await Campaign.findByPk(req.params.campaignId, { transaction: t, lock: t.LOCK.UPDATE });
+    if (!campanha) return { status: 404, mensagem: 'Campanha não encontrada' };
+    if (campanha.status !== 'ativa') {
+      return { status: 400, mensagem: 'Este projeto não está aceitando apoios no momento' };
+    }
     const doacao = await Donation.create(
       { valor, mensagemApoio, anonimo: !!anonimo, campaignId: campanha.id, apoiadorId: req.usuario.id },
       { transaction: t }
@@ -26,5 +28,6 @@ exports.apoiar = asyncHandler(async (req, res) => {
     return doacao;
   });
 
+  if (resultado.mensagem) return res.status(resultado.status).json({ erro: true, mensagem: resultado.mensagem });
   res.status(201).json(resultado);
 });

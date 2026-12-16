@@ -1,8 +1,14 @@
 # IFConnect
 
-Portal aberto de divulgação científica, educacional, cultural e comunitária, com vitrine de projetos que buscam apoio e assistente de IA baseado em conteúdo público.
+Estudantes compartilham descobertas, professores revisam publicações e a comunidade encontra projetos para apoiar. O assistente ajuda a explorar os trabalhos públicos do portal.
 
-Demonstração: [https://ifconnect.onrender.com/](https://ifconnect.onrender.com/)
+[Explorar o portal](https://ifconnect.onrender.com/) · [Ver o tour de 36 segundos](docs/apresentacao/midia/tour.mp4) · [Configurar pagamentos](docs/pagamentos.md)
+
+![Página inicial do IFConnect](docs/apresentacao/midia/inicio.jpg)
+
+Explore uma publicação e abra um projeto na vitrine. Os dados de demonstração e os apoios são simbólicos.
+
+[Tour em GIF](docs/apresentacao/midia/tour.gif) · [Captura da vitrine](docs/apresentacao/midia/vitrine.jpg)
 
 ## Sumário
 
@@ -104,7 +110,7 @@ cd backend
 npm test
 ```
 
-- **Última execução (`npm test`, em 19/11/2026):** 31 suítes aprovadas, 351 testes aprovados.
+- A integração contínua executa os testes do backend e frontend e compila a interface a cada pull request.
 - **Testes de mutação (Stryker, `npm run agente:mutacao`):** `93,49%` no total — detalhes em [`docs/agente/mutacao.md`](docs/agente/mutacao.md).
 - **Avaliação da recuperação:** `npm run agente:eval -- --provider=mock` foi executado com embeddings simulados. Os resultados com embeddings reais ainda não estão publicados. [`docs/agente/avaliacao.md`](docs/agente/avaliacao.md) é o modelo para registrar essa avaliação.
 - **Outros scripts (`backend/package.json`):** `npm run agente:reindex`, `npm run agente:smoke`, `npm run db:init`, `npm run db:check`.
@@ -121,7 +127,7 @@ Hospedado no Render ([https://ifconnect.onrender.com/](https://ifconnect.onrende
 
 ## Limitações e próximos passos
 
-- Apoios a projetos registram compromisso na plataforma sem gateway de pagamento online.
+- Apoios começam em modo simbólico. Instalações com uma conta recebedora podem ativar Checkout Pro em BRL, com confirmação por webhook e atualização por estorno. [Guia de pagamentos](docs/pagamentos.md).
 - Recuperação de senha por e-mail, política de privacidade formal, canal de denúncias e armazenamento de imagens em nuvem (S3/CloudFront) ficam como próximos passos.
 
 ## Documentação
@@ -137,4 +143,4 @@ Hospedado no Render ([https://ifconnect.onrender.com/](https://ifconnect.onrende
 
 - **IFSP Câmpus Hortolândia** · Análise e Desenvolvimento de Sistemas · *Práticas em Sociedade e Informática III* (Prof. Carlos Eduardo Pagani).
 - **Integrantes:** Luis M. S. Solera · Henrique C. Duarte · Vitor G. Quiroga.
-- **Licença:** [MIT](LICENSE).
+- **Licença:** [Apache 2.0](LICENSE).

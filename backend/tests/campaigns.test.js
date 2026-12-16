@@ -179,10 +179,13 @@ describe('Doações — POST /api/doacoes/:campaignId', () => {
     const res = await request(app)
       .post(`/api/doacoes/${campanhaId}`)
       .set('Authorization', `Bearer ${apoiadorToken}`)
-      .send({ valor: 60, mensagemApoio: 'Boa sorte com o projeto!' });
+      .send({ valor: 60, anonimo: true, mensagemApoio: 'Boa sorte com o projeto!' });
     expect(res.status).toBe(201);
 
     const campanha = await request(app).get(`/api/campanhas/${campanhaId}`);
+    expect(campanha.body.doacoes[0].anonimo).toBe(true);
+    expect(campanha.body.doacoes[0]).not.toHaveProperty('apoiador');
+    expect(campanha.body.doacoes[0]).not.toHaveProperty('apoiadorId');
     expect(Number(campanha.body.valorArrecadado)).toBe(60);
     expect(campanha.body.status).toBe('ativa');
   });
