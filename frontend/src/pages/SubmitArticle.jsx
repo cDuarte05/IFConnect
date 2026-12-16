@@ -3,6 +3,8 @@ import { useNavigate } from 'react-router-dom';
 import api from '../api/client';
 import { TEMAS } from '../constants';
 
+import { buscarReferencia } from '../api/crossref';
+
 export default function SubmitArticle() {
   const [form, setForm] = useState({
     titulo: '',
@@ -17,6 +19,20 @@ export default function SubmitArticle() {
   const [categorias, setCategorias] = useState([]);
   const [erro, setErro] = useState('');
   const [enviando, setEnviando] = useState(false);
+  const [doi, setDoi] = useState('');
+  const [consultando, setConsultando] = useState(false);
+  async function importarReferencia() {
+    setConsultando(true);
+    setErro('');
+    try {
+      const referencia = await buscarReferencia(doi);
+      setForm(atual => ({ ...atual, conteudo: [atual.conteudo, referencia].filter(Boolean).join('\n\n') }));
+    } catch (erro) {
+      setErro(erro.message || 'Não foi possível consultar o Crossref.');
+    } finally {
+      setConsultando(false);
+    }
+  }
   const navigate = useNavigate();
 
   useEffect(() => {
@@ -71,6 +87,12 @@ export default function SubmitArticle() {
         <textarea id="conteudo" required rows={10} maxLength={20000} value={form.conteudo} onChange={(e) => atualizar('conteudo', e.target.value)} />
         <p className="rotulo-mono" style={{ marginTop: '0.3rem' }}>{form.conteudo.length}/20000</p>
 
+        {form.tipo === 'artigo_cientifico' && <fieldset>
+          <legend>Referência científica</legend>
+          <label htmlFor="doi">DOI do trabalho citado</label>
+          <input id="doi" value={doi} onChange={e => setDoi(e.target.value)} />
+          <button type="button" disabled={consultando || !doi.trim()} onClick={importarReferencia}>Adicionar referência do Crossref ao conteúdo</button>
+        </fieldset>}
         <label htmlFor="categoria">Categoria (opcional)</label>
         <select id="categoria" value={form.categoryId} onChange={(e) => atualizar('categoryId', e.target.value)}>
           <option value="">Sem categoria</option>

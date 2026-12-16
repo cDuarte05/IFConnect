@@ -1,3 +1,4 @@
+const pagamentos = require('../services/pagamentos');
 const { Campaign, User, Donation, Category } = require('../models');
 const asyncHandler = require('../utils/asyncHandler');
 const { Op } = require('sequelize');
@@ -36,7 +37,7 @@ exports.obterPorId = asyncHandler(async (req, res) => {
     include: [
       { model: User, as: 'autor', attributes: ['id', 'nome', 'instituicao'] },
       { model: Category, as: 'categoria' },
-      { model: Donation, as: 'doacoes', include: [{ model: User, as: 'apoiador', attributes: ['nome'] }] },
+      { model: Donation, as: 'doacoes', attributes: ['id', 'valor', 'mensagemApoio', 'anonimo', 'createdAt'], include: [{ model: User, as: 'apoiador', attributes: ['nome'] }] },
     ],
   });
   if (!campanha) return res.status(404).json({ erro: true, mensagem: 'Campanha não encontrada' });
@@ -49,7 +50,13 @@ exports.obterPorId = asyncHandler(async (req, res) => {
     return res.status(404).json({ erro: true, mensagem: 'Campanha não encontrada' });
   }
 
-  res.json(campanha);
+  const detalhe = campanha.toJSON();
+  for (const apoio of detalhe.doacoes) {
+    if (apoio.anonimo) delete apoio.apoiador;
+  }
+  detalhe.pagamento = pagamentos.active();
+  detalhe.checkoutTeste = pagamentos.providers.get(detalhe.pagamento)?.sandbox?.() || false;
+  res.json(detalhe);
 });
 
 exports.criar = asyncHandler(async (req, res) => {

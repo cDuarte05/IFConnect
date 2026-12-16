@@ -13,7 +13,7 @@ Referência completa das variáveis declaradas em [`backend/.env.example`](../ba
 | `PORT` | Não | `4000` | `4000` | Porta HTTP da API (injetada por plataformas como Render; no frontend, `vite.config.js` usa fallback `5173`) | Não |
 | `JWT_SECRET` | **Sim** | `undefined` | `troque-por-um-segredo-forte-em-producao` | Chave secreta de assinatura dos tokens JWT | **Sim** |
 | `JWT_EXPIRES_IN` | Não | `'7d'` | `7d` | Tempo de expiração dos tokens JWT | Não |
-| `CORS_ORIGIN` | Recomendada em prod | `''` (CORS aberto se vazio) | *(comentada: `http://localhost:5173`)* | Origens permitidas separadas por vírgula | Não |
+| `CORS_ORIGIN` | Recomendada em prod | `''` (em produção, vazio permite apenas o uso de mesma origem) | *(comentada: `http://localhost:5173`)* | Origens permitidas separadas por vírgula | Não |
 | `TRUST_PROXY` | Atrás de proxy | `undefined` (desativado) | *(comentada)* | Número de proxies reversos (ex.: `1`) para resolução correta de `req.ip` | Não |
 
 ## Banco de dados
@@ -27,7 +27,7 @@ Referência completa das variáveis declaradas em [`backend/.env.example`](../ba
 | `DB_NAME` | Se `DB_DIALECT=postgres` | `undefined` | *(comentada)* | Nome do banco PostgreSQL | Não |
 | `DB_USER` | Se `DB_DIALECT=postgres` | `undefined` | *(comentada)* | Usuário do banco PostgreSQL | Não |
 | `DB_PASSWORD` | Se `DB_DIALECT=postgres` | `undefined` | *(comentada)* | Senha do banco PostgreSQL | **Sim** |
-| `DB_SSL` | Não | SSL ativo em Postgres | *(não declarada)* | Defina `'false'` para desativar SSL no PostgreSQL | Não |
+| `DB_SSL` | Não | SSL ativo em Postgres | *(não declarada)* | Em desenvolvimento, defina `'false'` para PostgreSQL local. Produção exige TLS com validação de certificado | Não |
 | `DB_SSL_CA_PATH` | Não | `undefined` | *(comentada)* | Caminho de certificado CA para validação SSL (`rejectUnauthorized: true`) | Não |
 | `SQLITE_STORAGE` | Não | `'./portal.sqlite'` | *(não declarada)* | Caminho do arquivo SQLite em desenvolvimento | Não |
 | `PERMITIR_SEED_REMOTO` | Não | `undefined` | *(comentada)* | Trava de segurança exigida (`sim`) junto com `--confirmar-remoto` para rodar `seed` em host remoto | Não |

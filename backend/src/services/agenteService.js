@@ -236,8 +236,8 @@ async function responder(perguntaBruta, { pagina } = {}) {
   const termos = extrairTermos(pergunta);
   const conteudo = await buscarConteudo(termos);
   const fontes = [
-    ...conteudo.artigos.map((a) => ({ tipo: 'publicacao', id: a.id, titulo: a.titulo })),
-    ...conteudo.projetos.map((p) => ({ tipo: 'projeto', id: p.id, titulo: p.titulo })),
+    ...conteudo.artigos.map((a) => ({ tipo: 'publicacao', id: a.id, titulo: a.titulo, url: `/publicacoes/${a.id}` })),
+    ...conteudo.projetos.map((p) => ({ tipo: 'projeto', id: p.id, titulo: p.titulo, url: `/vitrine/${p.id}` })),
   ];
 
   const textoBruto = await tentarProvedor(pergunta, conteudo);

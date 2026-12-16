@@ -35,7 +35,7 @@ const origensPermitidas = (process.env.CORS_ORIGIN || '')
   .split(',')
   .map((s) => s.trim())
   .filter(Boolean);
-app.use(cors({ origin: origensPermitidas.length > 0 ? origensPermitidas : true }));
+app.use(cors({ origin: origensPermitidas.length > 0 ? origensPermitidas : process.env.NODE_ENV !== 'production' }));
 app.use(express.json({ limit: '2mb' }));
 if (process.env.NODE_ENV !== 'test') app.use(morgan('dev'));
 

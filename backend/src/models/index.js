@@ -4,6 +4,7 @@ const Category = require('./Category');
 const Article = require('./Article');
 const Campaign = require('./Campaign');
 const Donation = require('./Donation');
+const Payment = require('./Payment');
 const AgentChunk = require('./AgentChunk');
 const Comment = require('./Comment');
 
@@ -39,4 +40,4 @@ Comment.belongsTo(Article, { foreignKey: 'articleId', as: 'artigo' });
 Campaign.hasMany(Comment, { foreignKey: 'campaignId', as: 'comentarios', onDelete: 'CASCADE' });
 Comment.belongsTo(Campaign, { foreignKey: 'campaignId', as: 'campanha' });
 
-module.exports = { sequelize, ambiente: sequelize.ambiente, User, Category, Article, Campaign, Donation, AgentChunk, Comment };
+module.exports = { sequelize, ambiente: sequelize.ambiente, User, Category, Article, Campaign, Donation, Payment, AgentChunk, Comment };
